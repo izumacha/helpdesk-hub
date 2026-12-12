@@ -107,6 +107,8 @@ HelpDesk Hub は、**問い合わせを「チケット」として一元化し�
 
 ### Docker を使う場合（推奨）
 
+既存の PostgreSQL 16 環境を更新する場合は、起動前に[バックアップと移行手順](docs/backup.md)を確認してください。19 は新しいボリュームに空の DB を作成します。
+
 ```bash
 cp .env.example .env
 # `.env` の NEXTAUTH_SECRET を強い値に設定 (例: `openssl rand -base64 32`)
