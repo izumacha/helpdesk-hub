@@ -57,7 +57,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:16-alpine
+        image: postgres:19-alpine
         env:
           POSTGRES_DB: helpdesk_hub
           POSTGRES_USER: postgres
@@ -106,7 +106,7 @@ jobs:
       pull-requests: write
     services:
       postgres:
-        image: postgres:16-alpine
+        image: postgres:19-alpine
         env:
           POSTGRES_DB: helpdesk_hub
           POSTGRES_USER: postgres
