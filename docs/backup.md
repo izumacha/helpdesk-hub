@@ -85,3 +85,10 @@ DATABASE_URL="postgresql://postgres:***@localhost:5432/helpdesk_hub_restore_test
     npm run db:restore -- var/backups/<最新>.dump
 dropdb helpdesk_hub_restore_test
 ```
+
+## Docker Compose で PostgreSQL 16 から 19 に移行する
+
+1. 16 の環境でアプリと外部からの書き込みを停止し、DB だけを稼働させます。上記のバックアップ手順で最終ダンプをホスト側に保存します。
+2. Compose を 19 の構成に更新し、同じプロジェクト名で `docker compose up -d db` を実行します。19 は新しい名前付きボリューム `pgdata-pg19` を `/var/lib/postgresql` にマウントします。旧 `pgdata` は保持してください。
+3. 19 対応のクライアントで接続先とサーバーバージョンを確認し、空の新 DB に上記の復元手順でダンプを戻します。復元前後の件数と代表レコードを照合し、アプリで読み取れることを確認してから書き込みを再開します。
+4. 書き込み再開前に切り戻す場合は新 DB を停止し、16 の Compose 構成に戻して旧ボリュームから起動します。移行中は `docker compose down -v` を使用しないでください。
